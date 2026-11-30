@@ -108,6 +108,7 @@ export async function POST(req: Request) {
           dueDateOverride: p.dueDateOverride,
           allowResubmission: p.allowResubmission,
           required: p.required,
+          submissionMode: p.submissionMode,
           order,
           resources: {
             create: p.resources.map((r, rOrder) => ({

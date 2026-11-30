@@ -40,6 +40,7 @@ export async function POST(req: Request, { params }: { params: { id: string } })
       dueDateOverride: parsed.data.dueDateOverride,
       allowResubmission: parsed.data.allowResubmission,
       required: parsed.data.required,
+      submissionMode: parsed.data.submissionMode,
       order: count,
       resources: {
         create: parsed.data.resources.map((r, rOrder) => ({

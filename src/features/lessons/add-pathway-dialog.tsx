@@ -33,7 +33,7 @@ export function AddPathwayDialog({
     watch,
     reset,
   } = useForm<LessonPathwayConfigInput>({
-    defaultValues: { points: 100, required: true, allowResubmission: false },
+    defaultValues: { points: 100, required: true, allowResubmission: false, submissionMode: "BOTH" },
   });
 
   async function onSubmit(data: LessonPathwayConfigInput) {
@@ -112,6 +112,22 @@ export function AddPathwayDialog({
                 <Label htmlFor="ap-due">Due Override (optional)</Label>
                 <Input id="ap-due" type="datetime-local" {...register("dueDateOverride")} />
               </div>
+            </div>
+            <div className="space-y-1.5">
+              <Label>Student Response Format</Label>
+              <Select
+                onValueChange={(v) => setValue("submissionMode", v as "TEXT" | "FILE" | "BOTH")}
+                value={watch("submissionMode") ?? "BOTH"}
+              >
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="BOTH">Text &amp; File Upload</SelectItem>
+                  <SelectItem value="TEXT">Text Answer Only</SelectItem>
+                  <SelectItem value="FILE">File Upload Only</SelectItem>
+                </SelectContent>
+              </Select>
             </div>
             <div className="flex items-center gap-6">
               <label className="flex items-center gap-2 text-sm">

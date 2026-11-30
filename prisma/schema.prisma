@@ -332,6 +332,7 @@ model LessonPathway {
   dueDateOverride   DateTime?
   allowResubmission Boolean  @default(false)
   required          Boolean  @default(true)
+  submissionMode    String   @default("BOTH") // "TEXT" | "FILE" | "BOTH"
   order             Int      @default(0)
 
   submissions Submission[]
@@ -387,6 +388,7 @@ model Submission {
   studentId       String
   student         StudentProfile   @relation(fields: [studentId], references: [id], onDelete: Cascade)
   status       SubmissionStatus @default(DRAFT)
+  textResponse String?          @db.Text
   submittedAt  DateTime?
   isLate       Boolean          @default(false)
 

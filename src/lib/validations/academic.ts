@@ -30,6 +30,7 @@ export const lessonPathwayConfigSchema = z.object({
   dueDateOverride: optionalDate(),
   allowResubmission: z.boolean().default(false),
   required: z.boolean().default(true),
+  submissionMode: z.enum(["TEXT", "FILE", "BOTH"]).default("BOTH"),
   resources: z.array(uploadedFileSchema).optional().default([]),
 });
 export type LessonPathwayConfigInput = z.infer<typeof lessonPathwayConfigSchema>;

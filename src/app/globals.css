@@ -4,43 +4,43 @@
 
 @layer base {
   :root {
-    --background: 210 40% 98%;      /* #F8FAFC */
-    --foreground: 222 47% 11%;
-    --card: 0 0% 100%;              /* white */
-    --card-foreground: 222 47% 11%;
-    --primary: 217 91% 53%;         /* #2563EB */
+    --background: 216 33% 99%;      /* crisp white canvas */
+    --foreground: 221 65% 15%;      /* deep school navy */
+    --card: 0 0% 100%;              /* pure white */
+    --card-foreground: 221 65% 15%;
+    --primary: 221 78% 38%;         /* royal school blue */
     --primary-foreground: 0 0% 100%;
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222 47% 11%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 42%;
-    --accent: 217 91% 96%;
-    --accent-foreground: 217 91% 30%;
-    --destructive: 0 84% 60%;
+    --secondary: 216 45% 96%;       /* soft ice-white tint */
+    --secondary-foreground: 221 65% 15%;
+    --muted: 216 40% 95%;
+    --muted-foreground: 220 22% 40%;
+    --accent: 45 96% 90%;           /* warm golden yellow tint */
+    --accent-foreground: 221 78% 22%;
+    --destructive: 356 80% 48%;     /* crimson crest red */
     --destructive-foreground: 0 0% 100%;
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 217 91% 53%;
+    --border: 216 30% 89%;
+    --input: 216 30% 89%;
+    --ring: 221 78% 38%;
   }
 
   .dark {
-    --background: 222 47% 8%;
-    --foreground: 210 40% 98%;
-    --card: 222 47% 11%;
+    --background: 221 65% 9%;       /* deep royal navy */
+    --foreground: 210 40% 98%;      /* crisp white */
+    --card: 221 55% 13%;
     --card-foreground: 210 40% 98%;
-    --primary: 217 91% 60%;
-    --primary-foreground: 222 47% 8%;
-    --secondary: 222 30% 16%;
+    --primary: 217 92% 60%;         /* bright royal blue */
+    --primary-foreground: 221 65% 9%;
+    --secondary: 221 42% 18%;
     --secondary-foreground: 210 40% 98%;
-    --muted: 222 30% 16%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 217 60% 20%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 63% 40%;
+    --muted: 221 42% 18%;
+    --muted-foreground: 215 24% 70%;
+    --accent: 43 70% 22%;           /* deep gold accent */
+    --accent-foreground: 48 96% 90%;
+    --destructive: 356 75% 46%;     /* vibrant red */
     --destructive-foreground: 0 0% 100%;
-    --border: 222 30% 20%;
-    --input: 222 30% 20%;
-    --ring: 217 91% 60%;
+    --border: 221 38% 22%;
+    --input: 221 38% 22%;
+    --ring: 217 92% 60%;
   }
 
   /* Accent color presets — set via data-theme on <html>, chosen on the Profile page. */
@@ -70,29 +70,30 @@
   }
 
   [data-theme="rose"] {
-    --primary: 346 77% 50%;
-    --ring: 346 77% 50%;
-    --accent: 346 77% 96%;
-    --accent-foreground: 346 77% 30%;
+    --primary: 356 80% 48%;
+    --ring: 356 80% 48%;
+    --accent: 356 80% 95%;
+    --accent-foreground: 356 80% 28%;
   }
   [data-theme="rose"].dark {
-    --primary: 346 77% 62%;
-    --ring: 346 77% 62%;
-    --accent: 346 40% 22%;
+    --primary: 356 78% 60%;
+    --ring: 356 78% 60%;
+    --accent: 356 45% 22%;
   }
 
-  /* Amber is too light for white text, so buttons use dark text instead. */
+  /* Golden yellow preset — dark navy text on yellow buttons for high contrast. */
   [data-theme="amber"] {
-    --primary: 38 92% 50%;
-    --primary-foreground: 222 47% 11%;
-    --ring: 38 92% 40%;
-    --accent: 38 92% 95%;
-    --accent-foreground: 38 92% 22%;
+    --primary: 43 96% 50%;
+    --primary-foreground: 221 65% 15%;
+    --ring: 43 96% 42%;
+    --accent: 45 96% 91%;
+    --accent-foreground: 221 65% 18%;
   }
   [data-theme="amber"].dark {
-    --primary: 38 92% 58%;
-    --ring: 38 92% 58%;
-    --accent: 38 60% 20%;
+    --primary: 43 96% 58%;
+    --primary-foreground: 221 65% 10%;
+    --ring: 43 96% 58%;
+    --accent: 43 60% 20%;
   }
 
   [data-theme="slate"] {
@@ -155,13 +156,13 @@
     transform: translateY(-3px);
     box-shadow: 0 2px 4px rgba(15, 23, 42, 0.05), 0 16px 36px rgba(15, 23, 42, 0.12);
   }
-  /* The five GLOW pathway colours as one gradient, used sparingly as an accent. */
+  /* Brand crest gradient: Royal Blue -> Golden Yellow -> Crimson Red */
   .glow-gradient {
-    background-image: linear-gradient(90deg, #22c55e, #f59e0b, #ec4899, #06b6d4, #8b5cf6);
+    background-image: linear-gradient(90deg, #1644ad 0%, #facc15 50%, #dc2626 100%);
   }
   .glow-text {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(95deg, #34d399 0%, #fbbf24 28%, #f472b6 55%, #22d3ee 80%, #a78bfa 100%);
+    background-image: linear-gradient(95deg, #facc15 0%, #fef08a 32%, #f87171 66%, #60a5fa 100%);
   }
   .card-shadow {
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06);

@@ -26,18 +26,18 @@ export function HeroPreview() {
       className="relative mx-auto w-full max-w-md"
       aria-hidden="true"
     >
-      <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-tr from-emerald-400/20 via-fuchsia-500/20 to-violet-500/20 blur-2xl" />
+      <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-tr from-blue-500/25 via-yellow-400/20 to-red-500/25 blur-2xl" />
 
-      <div className="relative rounded-2xl border border-white/10 bg-white/[0.06] p-6 shadow-2xl backdrop-blur-xl">
+      <div className="relative rounded-2xl border border-white/15 bg-white/[0.07] p-6 shadow-2xl backdrop-blur-xl">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <LogoMark className="h-7 w-7" />
+            <LogoMark className="h-8 w-8" />
             <div>
               <p className="text-sm font-semibold text-white">Student dashboard</p>
-              <p className="text-xs text-white/50">Sample data</p>
+              <p className="text-xs text-white/60">Sample data</p>
             </div>
           </div>
-          <span className="rounded-full bg-emerald-400/15 px-2.5 py-1 text-[11px] font-medium text-emerald-300">
+          <span className="rounded-full bg-yellow-400/20 px-2.5 py-1 text-[11px] font-semibold text-yellow-200">
             On track
           </span>
         </div>
@@ -73,13 +73,13 @@ export function HeroPreview() {
         transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
         className="absolute -right-3 -top-6 sm:-right-8"
       >
-        <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#121a2e]/90 px-4 py-3 shadow-xl backdrop-blur">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-400/15 text-amber-300">
+        <div className="flex items-center gap-3 rounded-xl border border-white/15 bg-[#0F224F]/90 px-4 py-3 shadow-xl backdrop-blur">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-yellow-400/20 text-yellow-300">
             <Trophy className="h-5 w-5" />
           </span>
           <div>
             <p className="text-xs font-semibold text-white">Achievement unlocked</p>
-            <p className="text-[11px] text-white/50">Completed two pathways</p>
+            <p className="text-[11px] text-white/60">Completed two pathways</p>
           </div>
         </div>
       </motion.div>
@@ -89,8 +89,8 @@ export function HeroPreview() {
         transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut", delay: 0.8 }}
         className="absolute -bottom-6 -left-3 sm:-left-8"
       >
-        <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#121a2e]/90 px-4 py-3 shadow-xl backdrop-blur">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-cyan-400/15 text-cyan-300">
+        <div className="flex items-center gap-3 rounded-xl border border-white/15 bg-[#0F224F]/90 px-4 py-3 shadow-xl backdrop-blur">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-red-500/20 text-red-300">
             <CalendarClock className="h-5 w-5" />
           </span>
           <div>

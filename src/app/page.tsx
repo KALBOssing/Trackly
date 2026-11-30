@@ -105,22 +105,22 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen bg-background">
       {/* Nav */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0A1020]/80 text-white backdrop-blur-xl">
-        <div className="container flex h-16 items-center justify-between">
-          <Link href="/" aria-label="Trackly home">
-            <Logo />
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0B1B42]/90 text-white backdrop-blur-xl">
+        <div className="container flex h-16 items-center justify-between gap-8">
+          <Link href="/" aria-label="Trackly home" className="whitespace-nowrap shrink-0">
+            <Logo textClassName="text-white" />
           </Link>
-          <nav aria-label="Primary" className="hidden items-center gap-8 text-sm text-white/70 md:flex">
-            <a href="#pathways" className="transition-colors hover:text-white">Pathways</a>
-            <a href="#features" className="transition-colors hover:text-white">Features</a>
-            <a href="#how-it-works" className="transition-colors hover:text-white">How it works</a>
-            <a href="#faq" className="transition-colors hover:text-white">FAQ</a>
+          <nav aria-label="Primary" className="hidden items-center gap-8 text-sm text-white/75 md:flex">
+            <a href="#pathways" className="whitespace-nowrap shrink-0 transition-colors hover:text-yellow-300">Pathways</a>
+            <a href="#features" className="whitespace-nowrap shrink-0 transition-colors hover:text-yellow-300">Features</a>
+            <a href="#how-it-works" className="whitespace-nowrap shrink-0 transition-colors hover:text-yellow-300">How it works</a>
+            <a href="#faq" className="whitespace-nowrap shrink-0 transition-colors hover:text-yellow-300">FAQ</a>
           </nav>
-          <div className="flex items-center gap-2">
-            <Button variant="ghost" className="text-white hover:bg-white/10 hover:text-white" asChild>
+          <div className="flex items-center gap-2 shrink-0">
+            <Button variant="ghost" className="whitespace-nowrap text-white hover:bg-white/10 hover:text-white" asChild>
               <Link href="/login">Login</Link>
             </Button>
-            <Button asChild>
+            <Button className="whitespace-nowrap bg-yellow-400 font-semibold text-[#0B1B42] hover:bg-yellow-300" asChild>
               <Link href="/register">Get started</Link>
             </Button>
           </div>
@@ -129,13 +129,13 @@ export default function LandingPage() {
 
       <main id="main">
         {/* Hero */}
-        <section className="relative isolate overflow-hidden bg-[#0A1020] text-white">
+        <section className="relative isolate overflow-hidden bg-[#0B1B42] text-white">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-            <div className="absolute -left-24 top-10 h-96 w-96 animate-float-slow rounded-full bg-emerald-500/25 blur-[110px]" />
-            <div className="absolute left-1/3 -top-20 h-80 w-80 animate-float-rev rounded-full bg-amber-400/15 blur-[110px]" />
-            <div className="absolute -right-20 top-24 h-[28rem] w-[28rem] animate-float-slow rounded-full bg-violet-500/30 blur-[120px]" />
-            <div className="absolute bottom-0 left-1/4 h-80 w-80 animate-float-rev rounded-full bg-fuchsia-500/20 blur-[110px]" />
-            <div className="absolute bottom-10 right-1/3 h-72 w-72 animate-float-slow rounded-full bg-cyan-400/20 blur-[110px]" />
+            <div className="absolute -left-24 top-10 h-96 w-96 animate-float-slow rounded-full bg-blue-500/30 blur-[110px]" />
+            <div className="absolute left-1/3 -top-20 h-80 w-80 animate-float-rev rounded-full bg-yellow-400/20 blur-[110px]" />
+            <div className="absolute -right-20 top-24 h-[28rem] w-[28rem] animate-float-slow rounded-full bg-red-600/25 blur-[120px]" />
+            <div className="absolute bottom-0 left-1/4 h-80 w-80 animate-float-rev rounded-full bg-blue-400/20 blur-[110px]" />
+            <div className="absolute bottom-10 right-1/3 h-72 w-72 animate-float-slow rounded-full bg-yellow-400/15 blur-[110px]" />
             <div
               className="absolute inset-0 opacity-[0.35]"
               style={{
@@ -173,7 +173,7 @@ export default function LandingPage() {
                 progress in real time. Clear, fast, and built for daily use.
               </p>
               <div className="mt-10 flex animate-page-in flex-wrap items-center gap-4" style={{ animationDelay: "240ms" }}>
-                <Button size="lg" className="group h-12 px-7 text-base shadow-lg shadow-primary/30" asChild>
+                <Button size="lg" className="group h-12 bg-yellow-400 px-7 text-base font-semibold text-[#0B1B42] shadow-lg shadow-yellow-400/20 hover:bg-yellow-300" asChild>
                   <Link href="/register">
                     Create free account
                     <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -182,19 +182,19 @@ export default function LandingPage() {
                 <Button
                   size="lg"
                   variant="outline"
-                  className="h-12 border-white/20 bg-white/5 px-7 text-base text-white backdrop-blur hover:bg-white/10 hover:text-white"
+                  className="h-12 border-white/25 bg-white/10 px-7 text-base text-white backdrop-blur hover:bg-white/20 hover:text-white"
                   asChild
                 >
                   <Link href="#how-it-works">See how it works</Link>
                 </Button>
               </div>
               <ul
-                className="mt-10 flex animate-page-in flex-wrap gap-x-6 gap-y-2 text-sm text-white/55"
+                className="mt-10 flex animate-page-in flex-wrap gap-x-6 gap-y-2 text-sm text-white/65"
                 style={{ animationDelay: "320ms" }}
               >
                 {["Free to start", "Student & teacher dashboards", "Works on any device"].map((t) => (
                   <li key={t} className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-emerald-400" aria-hidden="true" /> {t}
+                    <Check className="h-4 w-4 text-yellow-400" aria-hidden="true" /> {t}
                   </li>
                 ))}
               </ul>
@@ -362,20 +362,20 @@ export default function LandingPage() {
         {/* Final CTA */}
         <section className="container pb-24">
           <Reveal>
-            <div className="relative isolate overflow-hidden rounded-3xl bg-[#0A1020] px-8 py-16 text-center text-white sm:px-16">
+            <div className="relative isolate overflow-hidden rounded-3xl bg-[#0B1B42] px-8 py-16 text-center text-white sm:px-16">
               <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-                <div className="absolute -left-10 top-0 h-64 w-64 animate-float-slow rounded-full bg-emerald-500/25 blur-[90px]" />
-                <div className="absolute right-0 top-10 h-72 w-72 animate-float-rev rounded-full bg-violet-500/30 blur-[100px]" />
-                <div className="absolute bottom-0 left-1/2 h-60 w-60 animate-float-slow rounded-full bg-fuchsia-500/20 blur-[90px]" />
+                <div className="absolute -left-10 top-0 h-64 w-64 animate-float-slow rounded-full bg-blue-500/30 blur-[90px]" />
+                <div className="absolute right-0 top-10 h-72 w-72 animate-float-rev rounded-full bg-red-600/25 blur-[100px]" />
+                <div className="absolute bottom-0 left-1/2 h-60 w-60 animate-float-slow rounded-full bg-yellow-400/20 blur-[90px]" />
               </div>
               <h2 className="mx-auto max-w-2xl text-3xl font-semibold tracking-tight sm:text-5xl">
                 Ready to light up your pathways?
               </h2>
-              <p className="mx-auto mt-4 max-w-xl text-white/65">
+              <p className="mx-auto mt-4 max-w-xl text-white/70">
                 Create your account in a minute and start tracking progress today.
               </p>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-                <Button size="lg" className="group h-12 px-7 text-base" asChild>
+                <Button size="lg" className="group h-12 bg-yellow-400 px-7 text-base font-semibold text-[#0B1B42] hover:bg-yellow-300" asChild>
                   <Link href="/register">
                     Get started
                     <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -384,7 +384,7 @@ export default function LandingPage() {
                 <Button
                   size="lg"
                   variant="outline"
-                  className="h-12 border-white/20 bg-white/5 px-7 text-base text-white hover:bg-white/10 hover:text-white"
+                  className="h-12 border-white/25 bg-white/10 px-7 text-base text-white hover:bg-white/20 hover:text-white"
                   asChild
                 >
                   <Link href="/login">I already have an account</Link>

@@ -12,6 +12,10 @@ export const metadata: Metadata = {
   title: "Trackly: GLOW Pathways Progress Tracking",
   description:
     "A modern learning management and progress tracking system for schools running the GLOW Pathways program.",
+  icons: {
+    icon: "/assets/aistudio/image__2__c0ef6d73.png",
+    apple: "/assets/aistudio/image__2__c0ef6d73.png",
+  },
   verification: {
     google: "9sWFFWWgy5X02aVWft7x3S2rW7ZvDMH19NlHEW1R56g",
   },

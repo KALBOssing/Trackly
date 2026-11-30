@@ -54,6 +54,7 @@ const emptyPathway: LessonPathwayConfigInput = {
   points: 100,
   allowResubmission: false,
   required: true,
+  submissionMode: "BOTH",
   resources: [],
 };
 
@@ -361,10 +362,26 @@ export function LessonForm({
                 />
                 <Textarea rows={2} placeholder="Rubric (optional)" {...register(`pathways.${index}.rubric`)} />
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                   <div className="space-y-1.5">
                     <Label>Points</Label>
                     <Input type="number" {...register(`pathways.${index}.points`, { required: true })} />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label>Student Response Format</Label>
+                    <Select
+                      onValueChange={(v) => setValue(`pathways.${index}.submissionMode`, v as "TEXT" | "FILE" | "BOTH")}
+                      value={watch(`pathways.${index}.submissionMode`) ?? "BOTH"}
+                    >
+                      <SelectTrigger>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="BOTH">Text &amp; File Upload</SelectItem>
+                        <SelectItem value="TEXT">Text Answer Only</SelectItem>
+                        <SelectItem value="FILE">File Upload Only</SelectItem>
+                      </SelectContent>
+                    </Select>
                   </div>
                   <div className="space-y-1.5">
                     <Label>Due Date Override (optional)</Label>

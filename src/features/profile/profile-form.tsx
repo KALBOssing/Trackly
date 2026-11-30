@@ -12,11 +12,11 @@ import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 
 const THEME_OPTIONS = [
-  { key: "blue", label: "Blue", swatch: "#2563EB" },
+  { key: "blue", label: "Royal Blue", swatch: "#1644AD" },
+  { key: "amber", label: "Golden Yellow", swatch: "#F59E0B" },
+  { key: "rose", label: "Crimson Red", swatch: "#DC2626" },
   { key: "purple", label: "Purple", swatch: "#7C3AED" },
   { key: "green", label: "Green", swatch: "#16A34A" },
-  { key: "rose", label: "Rose", swatch: "#E11D48" },
-  { key: "amber", label: "Amber", swatch: "#F59E0B" },
   { key: "slate", label: "Slate", swatch: "#475569" },
 ] as const;
 

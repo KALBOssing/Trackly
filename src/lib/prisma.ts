@@ -39,6 +39,7 @@ function createMockPrisma(): PrismaClient {
       if (k === "AND" && Array.isArray(v)) return v.every((sub) => matchesWhere(row, sub));
       if (k === "OR" && Array.isArray(v)) return v.some((sub) => matchesWhere(row, sub));
       if (v !== null && typeof v === "object" && !Array.isArray(v) && !(v instanceof Date)) {
+        if ("not" in v) return row[k] !== v.not;
         if ("in" in v && Array.isArray(v.in)) return v.in.includes(row[k]);
         if ("contains" in v) return String(row[k] ?? "").toLowerCase().includes(String(v.contains).toLowerCase());
         return true;

@@ -7,6 +7,7 @@ import { z } from "zod";
 const bodySchema = z.object({
   lessonPathwayId: z.string().min(1),
   action: z.enum(["SAVE_DRAFT", "SUBMIT"]),
+  textResponse: z.string().max(20000).optional(),
 });
 
 export async function POST(req: Request) {
@@ -40,8 +41,43 @@ export async function POST(req: Request) {
   });
   if (!enrolled) return NextResponse.json({ error: "Not assigned this lesson" }, { status: 403 });
 
+  const trimmedText = parsed.data.textResponse?.trim();
+  const existingSubmission = await prisma.submission.findUnique({
+    where: {
+      lessonPathwayId_studentId: {
+        lessonPathwayId: lessonPathway.id,
+        studentId: session.user.studentProfileId!,
+      },
+    },
+    include: { files: true },
+  });
+
+  if (parsed.data.action === "SUBMIT") {
+    const mode = lessonPathway.submissionMode ?? "BOTH";
+    const fileCount = existingSubmission?.files?.length ?? 0;
+    const hasText = Boolean(
+      parsed.data.textResponse !== undefined ? trimmedText : existingSubmission?.textResponse?.trim()
+    );
+
+    if (mode === "TEXT" && !hasText) {
+      return NextResponse.json({ error: "Please write your answer before submitting" }, { status: 400 });
+    }
+    if (mode === "FILE" && fileCount === 0) {
+      return NextResponse.json({ error: "Please upload at least one file before submitting" }, { status: 400 });
+    }
+    if (mode === "BOTH" && !hasText && fileCount === 0) {
+      return NextResponse.json(
+        { error: "Please write a text answer or upload a file before submitting" },
+        { status: 400 }
+      );
+    }
+  }
+
   const effectiveDueDate = lessonPathway.dueDateOverride ?? lessonPathway.lesson.dueDate;
   const isLate = parsed.data.action === "SUBMIT" && !!effectiveDueDate && new Date() > effectiveDueDate;
+
+  const textResponseUpdate =
+    parsed.data.textResponse !== undefined ? (trimmedText ? parsed.data.textResponse : null) : undefined;
 
   const submission = await prisma.submission.upsert({
     where: {
@@ -54,11 +90,13 @@ export async function POST(req: Request) {
       lessonPathwayId: lessonPathway.id,
       studentId: session.user.studentProfileId!,
       status: parsed.data.action === "SUBMIT" ? (isLate ? "LATE" : "SUBMITTED") : "DRAFT",
+      textResponse: trimmedText ? parsed.data.textResponse : null,
       submittedAt: parsed.data.action === "SUBMIT" ? new Date() : null,
       isLate,
     },
     update: {
       status: parsed.data.action === "SUBMIT" ? (isLate ? "LATE" : "SUBMITTED") : "DRAFT",
+      ...(textResponseUpdate !== undefined && { textResponse: textResponseUpdate }),
       submittedAt: parsed.data.action === "SUBMIT" ? new Date() : undefined,
       isLate,
     },
@@ -75,7 +113,7 @@ export async function POST(req: Request) {
           userId: teacherUser.id,
           type: "SUBMISSION_RECEIVED",
           title: "New submission received",
-          body: `A student submitted "${lessonPathway.title}" in "${lessonPathway.lesson.title}".`,
+          body: `${session.user.name ?? "A student"} submitted "${lessonPathway.title}" in "${lessonPathway.lesson.title}".`,
           link: `/lessons/${lessonPathway.lessonId}`,
         },
       });
