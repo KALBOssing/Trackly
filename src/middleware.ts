@@ -18,6 +18,7 @@ export default withAuth(
     return NextResponse.next();
   },
   {
+    secret: process.env.NEXTAUTH_SECRET || "trackly-ai-studio-dev-secret",
     callbacks: {
       authorized: ({ token }) => !!token,
     },

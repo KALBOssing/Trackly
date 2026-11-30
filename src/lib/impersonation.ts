@@ -20,7 +20,7 @@ type SessionUser = {
 // impersonation — never exposed to a non-admin action.
 export async function setSessionForUser(user: SessionUser, impersonatedBy?: string) {
   const token = await encode({
-    secret: process.env.NEXTAUTH_SECRET!,
+    secret: process.env.NEXTAUTH_SECRET || "trackly-ai-studio-dev-secret",
     maxAge: MAX_AGE,
     token: {
       id: user.id,

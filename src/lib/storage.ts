@@ -1,4 +1,4 @@
-import { createClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { ALLOWED_FILE_TYPES, MAX_UPLOAD_BYTES } from "@/lib/validations/academic";
 
 // Trailing slashes or stray whitespace in SUPABASE_URL (easy to introduce
@@ -10,16 +10,22 @@ const supabaseUrl = (process.env.SUPABASE_URL ?? "").trim().replace(/\/+$/, "");
 const supabaseServiceKey = (process.env.SUPABASE_SERVICE_ROLE_KEY ?? "").trim();
 
 if (!supabaseUrl || !supabaseServiceKey) {
-  console.error(
-    "Supabase storage is not configured: SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY is missing."
+  console.warn(
+    "[AI Studio] Supabase storage not configured — using in-memory upload mock."
   );
 }
 
-export const supabaseAdmin = createClient(supabaseUrl, supabaseServiceKey, {
-  auth: { persistSession: false },
-});
+export const supabaseAdmin: SupabaseClient | null =
+  supabaseUrl && supabaseServiceKey
+    ? createClient(supabaseUrl, supabaseServiceKey, {
+        auth: { persistSession: false },
+      })
+    : null;
 
 export const BUCKET = "trackly-uploads";
+
+// In-memory fallback when Supabase is not configured
+const mockStore = new Map<string, { dataUrl: string }>();
 
 export function assertValidUpload(file: { type: string; size: number }) {
   if (!ALLOWED_FILE_TYPES.includes(file.type)) {
@@ -31,6 +37,12 @@ export function assertValidUpload(file: { type: string; size: number }) {
 }
 
 export async function uploadFile(path: string, file: Buffer, contentType: string) {
+  if (!supabaseAdmin) {
+    const dataUrl = `data:${contentType};base64,${file.toString("base64")}`;
+    mockStore.set(path, { dataUrl });
+    return dataUrl;
+  }
+
   const { error } = await supabaseAdmin.storage.from(BUCKET).upload(path, file, {
     contentType,
     upsert: false,
@@ -42,6 +54,11 @@ export async function uploadFile(path: string, file: Buffer, contentType: string
 }
 
 export async function deleteFile(path: string) {
+  if (!supabaseAdmin) {
+    mockStore.delete(path);
+    return;
+  }
+
   const { error } = await supabaseAdmin.storage.from(BUCKET).remove([path]);
   if (error) throw error;
 }
