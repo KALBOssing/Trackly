@@ -13,7 +13,12 @@ type ShellUser = {
 // One shell for every signed-in area (shared pages, /student, /teacher) so the
 // navigation, skip link, and unread badge behave the same everywhere.
 export async function AppShell({ user, children }: { user: ShellUser; children: React.ReactNode }) {
-  const unread = await prisma.notification.count({ where: { userId: user.id, read: false } });
+  let unread = 0;
+  try {
+    unread = await prisma.notification.count({ where: { userId: user.id, read: false } });
+  } catch {
+    unread = 0;
+  }
 
   return (
     <div className="flex min-h-screen flex-col">

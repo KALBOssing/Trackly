@@ -57,9 +57,15 @@ export function AddPathwayDialog({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(parsed.data),
       });
-      const json = await res.json();
+      const raw = await res.text();
+      let json: any = null;
+      try {
+        json = raw ? JSON.parse(raw) : null;
+      } catch {
+        json = null;
+      }
       if (!res.ok) {
-        toast.error(json.error ?? "Failed to add pathway");
+        toast.error(json?.error ?? `Failed to add pathway (${res.status})`);
         return;
       }
       toast.success("Pathway added");
@@ -67,6 +73,8 @@ export function AddPathwayDialog({
       setPendingResources([]);
       setOpen(false);
       router.refresh();
+    } catch {
+      toast.error("Network error while adding pathway");
     } finally {
       setLoading(false);
     }

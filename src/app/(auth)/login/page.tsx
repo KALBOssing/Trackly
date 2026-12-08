@@ -20,8 +20,10 @@ function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [loading, setLoading] = useState(false);
-  const [unverifiedEmail, setUnverifiedEmail] = useState<string | null>(searchParams.get("verify") === "sent" ? (searchParams.get("email") ?? "") : null);
-  const justRegistered = searchParams.get("verify") === "sent";
+  const [unverifiedEmail, setUnverifiedEmail] = useState<string | null>(
+    searchParams?.get("verify") === "sent" ? (searchParams?.get("email") ?? "") : null
+  );
+  const justRegistered = searchParams?.get("verify") === "sent";
   const {
     register,
     handleSubmit,
@@ -29,8 +31,10 @@ function LoginForm() {
   } = useForm<LoginInput>({ resolver: zodResolver(loginSchema) });
 
   useEffect(() => {
-    if (searchParams.get("suspended") === "1") {
+    if (searchParams?.get("suspended") === "1") {
       toast.error("Your account has been suspended. Contact your administrator for help.");
+    } else if (searchParams?.get("expired") === "1") {
+      toast.info("Your session expired. Please sign in again.");
     }
   }, [searchParams]);
 

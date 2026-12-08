@@ -6,21 +6,27 @@ import { ALLOWED_FILE_TYPES, MAX_UPLOAD_BYTES } from "@/lib/validations/academic
 // paths and surface as a cryptic "PGRST125: Invalid path specified in
 // request URL" error. Strip both defensively so a copy-paste slip doesn't
 // break every upload.
-const supabaseUrl = (process.env.SUPABASE_URL ?? "").trim().replace(/\/+$/, "");
-const supabaseServiceKey = (process.env.SUPABASE_SERVICE_ROLE_KEY ?? "").trim();
+const rawSupabaseUrl = (process.env.SUPABASE_URL ?? "").trim().replace(/\/+$/, "");
+const rawSupabaseServiceKey = (process.env.SUPABASE_SERVICE_ROLE_KEY ?? "").trim();
 
-if (!supabaseUrl || !supabaseServiceKey) {
+const hasValidSupabase =
+  /^https?:\/\//.test(rawSupabaseUrl) &&
+  !rawSupabaseUrl.includes("your-project") &&
+  rawSupabaseServiceKey.length > 0 &&
+  rawSupabaseServiceKey !== "-" &&
+  !rawSupabaseServiceKey.startsWith("your-");
+
+if (!hasValidSupabase) {
   console.warn(
     "[AI Studio] Supabase storage not configured — using in-memory upload mock."
   );
 }
 
-export const supabaseAdmin: SupabaseClient | null =
-  supabaseUrl && supabaseServiceKey
-    ? createClient(supabaseUrl, supabaseServiceKey, {
-        auth: { persistSession: false },
-      })
-    : null;
+export const supabaseAdmin: SupabaseClient | null = hasValidSupabase
+  ? createClient(rawSupabaseUrl, rawSupabaseServiceKey, {
+      auth: { persistSession: false },
+    })
+  : null;
 
 export const BUCKET = "trackly-uploads";
 

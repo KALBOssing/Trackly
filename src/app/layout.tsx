@@ -13,8 +13,9 @@ export const metadata: Metadata = {
   description:
     "A modern learning management and progress tracking system for schools running the GLOW Pathways program.",
   icons: {
-    icon: "/assets/aistudio/image__2__c0ef6d73.png",
-    apple: "/assets/aistudio/image__2__c0ef6d73.png",
+    icon: "/assets/aistudio/TRACKLY_LOGO_c0ef6d73.png",
+    shortcut: "/assets/aistudio/TRACKLY_LOGO_c0ef6d73.png",
+    apple: "/assets/aistudio/TRACKLY_LOGO_c0ef6d73.png",
   },
   verification: {
     google: "9sWFFWWgy5X02aVWft7x3S2rW7ZvDMH19NlHEW1R56g",
@@ -22,13 +23,18 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const sessionUser = await getCurrentUser();
-  const prefs = sessionUser
-    ? await prisma.user.findUnique({
-        where: { id: sessionUser.id },
-        select: { darkMode: true, themeColor: true },
-      })
-    : null;
+  let prefs: { darkMode: boolean; themeColor: string } | null = null;
+  try {
+    const sessionUser = await getCurrentUser();
+    prefs = sessionUser
+      ? await prisma.user.findUnique({
+          where: { id: sessionUser.id },
+          select: { darkMode: true, themeColor: true },
+        })
+      : null;
+  } catch {
+    prefs = null;
+  }
 
   return (
     <html
@@ -37,7 +43,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       className={prefs?.darkMode ? "dark" : undefined}
       data-theme={prefs?.themeColor ?? "blue"}
     >
-      <body className={`${body.variable} ${display.variable} font-sans antialiased`}>
+      <body suppressHydrationWarning className={`${body.variable} ${display.variable} font-sans antialiased`}>
         <Providers>{children}</Providers>
       </body>
     </html>

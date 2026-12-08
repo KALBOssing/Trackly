@@ -27,9 +27,15 @@ export function LessonActionsMenu({
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ action: "duplicate" }),
     });
-    const json = await res.json();
-    if (!res.ok) {
-      toast.error(json.error ?? "Failed to duplicate");
+    const raw = await res.text();
+    let json: any = null;
+    try {
+      json = raw ? JSON.parse(raw) : null;
+    } catch {
+      json = null;
+    }
+    if (!res.ok || !json?.lesson?.id) {
+      toast.error(json?.error ?? "Failed to duplicate");
       return;
     }
     toast.success("Duplicated as a new draft");

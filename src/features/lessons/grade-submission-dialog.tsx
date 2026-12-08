@@ -56,9 +56,15 @@ export function GradeSubmissionDialog({
       const formData = new FormData();
       formData.append("file", file);
       const res = await fetch("/api/upload", { method: "POST", body: formData });
-      const json = await res.json();
+      const raw = await res.text();
+      let json: any = null;
+      try {
+        json = raw ? JSON.parse(raw) : null;
+      } catch {
+        json = null;
+      }
       if (!res.ok) {
-        toast.error(json.error ?? "Failed to upload feedback file");
+        toast.error(json?.error ?? "Failed to upload feedback file");
         return;
       }
       setFeedbackFileUrl(json.url);
@@ -76,9 +82,15 @@ export function GradeSubmissionDialog({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...data, feedbackFileUrl }),
       });
-      const json = await res.json();
+      const raw = await res.text();
+      let json: any = null;
+      try {
+        json = raw ? JSON.parse(raw) : null;
+      } catch {
+        json = null;
+      }
       if (!res.ok) {
-        toast.error(json.error ?? "Failed to save grade");
+        toast.error(json?.error ?? "Failed to save grade");
         return;
       }
       toast.success("Grade released to student");

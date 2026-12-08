@@ -9,8 +9,13 @@
 
 export const VERIFY_TTL_MS = 24 * 60 * 60 * 1000;
 
+function isConfiguredKey(val: string | undefined): boolean {
+  const v = (val ?? "").trim();
+  return v.length > 0 && v !== "-" && !v.startsWith("your-");
+}
+
 export function emailVerificationRequired(env: Record<string, string | undefined> = process.env): boolean {
-  return Boolean(env.BREVO_API_KEY || env.RESEND_API_KEY) && env.EMAIL_VERIFICATION_REQUIRED !== "false";
+  return (isConfiguredKey(env.BREVO_API_KEY) || isConfiguredKey(env.RESEND_API_KEY)) && env.EMAIL_VERIFICATION_REQUIRED !== "false";
 }
 
 export function newVerificationExpiry(now: number = Date.now()): Date {

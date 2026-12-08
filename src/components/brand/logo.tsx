@@ -1,10 +1,10 @@
 import { cn } from "@/lib/utils";
 
 /**
- * The Trackly badge lives at /public/assets/aistudio/image__2__c0ef6d73.png.
+ * The Trackly badge lives at /public/assets/aistudio/TRACKLY_LOGO_c0ef6d73.png.
  * Every page uses <Logo />, so changing it here updates the whole app.
  */
-const LOGO_SRC = "/assets/aistudio/image__2__c0ef6d73.png";
+const LOGO_SRC = "/assets/aistudio/TRACKLY_LOGO_c0ef6d73.png";
 const BRAND_NAME = "Trackly";
 
 export function LogoMark({ className }: { className?: string }) {

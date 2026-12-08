@@ -107,6 +107,20 @@ export function LessonForm({
     setSelectedStudentIds((prev) => (prev.includes(id) ? prev.filter((s) => s !== id) : [...prev, id]));
   }
 
+  async function readJsonSafe(res: Response): Promise<any> {
+    const raw = await res.text();
+    if (!raw) return null;
+    try {
+      return JSON.parse(raw);
+    } catch {
+      return null;
+    }
+  }
+
+  function onInvalid() {
+    toast.error("Please fill in all required fields before saving.");
+  }
+
   async function submit(status: "DRAFT" | "SCHEDULED" | "PUBLISHED", data: FormValues) {
     if (existing) {
       const parsed = lessonUpdateSchema.safeParse({ ...data, status });
@@ -121,14 +135,16 @@ export function LessonForm({
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(parsed.data),
         });
-        const json = await res.json();
+        const json = await readJsonSafe(res);
         if (!res.ok) {
-          toast.error(json.error ?? "Failed to save lesson");
+          toast.error(json?.error ?? `Failed to save lesson (${res.status})`);
           return;
         }
-        toast.success("Lesson updated");
-        router.push(`/lessons/${json.lesson.id}`);
+        toast.success(status === "DRAFT" ? "Draft saved" : status === "SCHEDULED" ? "Lesson scheduled" : "Lesson updated");
+        router.push(`/lessons/${json?.lesson?.id ?? existing.id}`);
         router.refresh();
+      } catch {
+        toast.error("Network error while saving lesson");
       } finally {
         setLoading(false);
       }
@@ -158,9 +174,9 @@ export function LessonForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(parsed.data),
       });
-      const json = await res.json();
-      if (!res.ok) {
-        toast.error(json.error ?? "Failed to create lesson");
+      const json = await readJsonSafe(res);
+      if (!res.ok || !json?.lesson?.id) {
+        toast.error(json?.error ?? `Failed to create lesson (${res.status})`);
         return;
       }
       toast.success(
@@ -168,6 +184,8 @@ export function LessonForm({
       );
       router.push(`/lessons/${json.lesson.id}`);
       router.refresh();
+    } catch {
+      toast.error("Network error while saving lesson");
     } finally {
       setLoading(false);
     }
@@ -449,21 +467,40 @@ export function LessonForm({
 
       <div className="flex justify-end gap-2">
         {existing ? (
-          <Button disabled={loading} onClick={handleSubmit((data) => submit(existing.status === "SCHEDULED" ? "SCHEDULED" : "PUBLISHED", data))}>
-            {loading && <Loader2 className="h-4 w-4 animate-spin" />}
-            Save Changes
-          </Button>
+          existing.status === "DRAFT" ? (
+            <>
+              <Button type="button" variant="outline" disabled={loading} onClick={handleSubmit((data) => submit("DRAFT", data), onInvalid)}>
+                {loading && <Loader2 className="h-4 w-4 animate-spin" />}
+                Save as Draft
+              </Button>
+              <Button
+                type="button"
+                disabled={loading}
+                onClick={handleSubmit((data) => submit(data.publishAt ? "SCHEDULED" : "PUBLISHED", data), onInvalid)}
+              >
+                {loading && <Loader2 className="h-4 w-4 animate-spin" />}
+                {watch("publishAt") ? "Schedule" : "Publish Now"}
+              </Button>
+            </>
+          ) : (
+            <Button type="button" disabled={loading} onClick={handleSubmit((data) => submit(existing.status === "SCHEDULED" ? "SCHEDULED" : "PUBLISHED", data), onInvalid)}>
+              {loading && <Loader2 className="h-4 w-4 animate-spin" />}
+              Save Changes
+            </Button>
+          )
         ) : (
           <>
-            <Button variant="outline" disabled={loading} onClick={handleSubmit((data) => submit("DRAFT", data))}>
+            <Button type="button" variant="outline" disabled={loading} onClick={handleSubmit((data) => submit("DRAFT", data), onInvalid)}>
               {loading && <Loader2 className="h-4 w-4 animate-spin" />}
               Save as Draft
             </Button>
             <Button
+              type="button"
               variant="outline"
               disabled={loading}
-              onClick={handleSubmit((data) =>
-                submit(data.publishAt ? "SCHEDULED" : "PUBLISHED", data)
+              onClick={handleSubmit(
+                (data) => submit(data.publishAt ? "SCHEDULED" : "PUBLISHED", data),
+                onInvalid
               )}
             >
               {loading && <Loader2 className="h-4 w-4 animate-spin" />}

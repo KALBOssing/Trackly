@@ -40,13 +40,21 @@ export function SubmitPathwayButton({
           ...(supportsText ? { textResponse } : {}),
         }),
       });
-      const json = await res.json();
+      const raw = await res.text();
+      let json: any = null;
+      try {
+        json = raw ? JSON.parse(raw) : null;
+      } catch {
+        json = null;
+      }
       if (!res.ok) {
-        toast.error(json.error ?? "Something went wrong");
+        toast.error(json?.error ?? `Something went wrong (${res.status})`);
         return;
       }
       toast.success(action === "SUBMIT" ? "Submitted" : "Draft saved");
       router.refresh();
+    } catch {
+      toast.error("Network error while saving submission");
     } finally {
       setLoading(null);
     }
